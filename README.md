@@ -27,6 +27,100 @@ the longest wait is about 1.3 ms where the chips allow 2. It works on a
 real CoCo 2 (tried 2026-12-27), but some machines have chips that cannot run that fast at
 all. If yours stops, switch it off and on, and leave CLEAR alone.
 
+## The four-disk version: fifteen topics
+
+`cocogpt0.dsk` to `cocogpt3.dsk` hold a menu and fifteen brains, one for each topic. Put them in
+drives 0 to 3 and
+
+```
+RUN"COCOGPT"            (cocogpt0.dsk in drive 0)
+```
+
+then press a letter. The program loads that topic's brain from its disk.
+
+| Disk | Topics |
+|---|---|
+| `cocogpt0` | A General (the brain of `cocogpt.dsk`), B Color Computer, C Science |
+| `cocogpt1` | D US History, E World History, F Literature, G Geography |
+| `cocogpt2` | H Space, I Animals, J Human Body, K Inventions |
+| `cocogpt3` | L Music, M Art, N Myths, O Sports |
+
+- BREAK at the `>` prompt goes back to the menu, and at the menu back to BASIC (cold start).
+- With fewer than four drives, change disks: if a topic's disk is not in its own drive, the program
+  looks in drive 0, and then asks for it by name.
+- It needs the same 64K as the one-disk version, and each brain is the same size: 35,648 weights.
+  Each knows about 70 facts of its topic, asked in many ways, and has its own 256 word pieces.
+  About anything else it should say that it does not know, but like any GPT it can be sure and wrong.
+
+A topic is a 38,528-byte file, 17 granules, so four fill a disk to the last granule. The program is
+`src/cocogpt.asm` assembled with `-DTOPICS`, which adds `topics/menu.asm`: the menu, and a loader that
+reads the directory and the files through the disk ROM's DSKCON, since BASIC's own memory is in use.
+
+To change what a topic knows, edit `topics/facts/NAME.txt` (a question or a short form, `=`, the answer), then:
+
+```bash
+.venv/bin/python topics/lessons.py          # checks the facts: no question with two answers
+.venv/bin/python topics/learn.py NAME       # trains that topic (some 6 to 12 minutes)
+make topics                                 # builds the four disks
+make test-topics                            # marks the brains and tests the disks
+```
+
+`make train-topics` trains them all. `topics/fast.c` does the training, with the same arithmetic as
+`train/model.py` (`learn.py check` compares the two). `topics/topics.py` lists the topics and their disks.
+The brains on the disks had two rounds: `learn.py NAME`, then `learn.py NAME 14000 4e-3 again`.
+
+How good they are: each gives the right answer to every question in its facts file (750 to 1,280
+wordings a topic). On 56 questions worded by hand that were never used in training, about 38 got a good
+answer; the rest were refused, answered with the wrong fact, or, now and then, answered with nonsense.
+Short plain questions work best.
+
+| File | |
+|---|---|
+| `topics/facts/*.txt` | what each topic knows |
+| `topics/topics.py`, `lessons.py`, `learn.py`, `fast.c` | the list of topics, lessons made from the facts, training |
+| `topics/brains/` | the trained brains and their word pieces |
+| `topics/menu.asm`, `export.py`, `build.sh` | menu and loader, brains to files, files to disks |
+| `topics/score.py`, `test/test_topics.py`, `test/coco.c` | marks, tests, and the small CoCo 2 they run in (it needs your own ROMs) |
+
+## The BASIC writer
+
+`cocogptb.dsk` is a separate GPT that writes BASIC programs and saves them to disk:
+
+```
+RUN"COCOGPTB"           (cocogptb.dsk in drive 0)
+> DRAW A RED CIRCLE WITH RADIUS 50
+```
+
+It shows the listing, asks for a file name and a drive, and saves an ordinary BASIC program (ASCII, as
+`SAVE"X",A` does). Then press BREAK for BASIC and type `RUN"CIRCLE"`, or `RUN"CIRCLE:1"` for drive 1.
+
+- It knows 77 kinds of program: games, quizzes, pictures, music, calculators, timers, sorting, codes, disk
+  notes. HELP lists them. You can give numbers, a color, and the words to print; the rest is up to it.
+- The brain does not make up BASIC letter by letter. It reads the request and makes a plan: which
+  program, and which of your numbers goes where. The CoCo then builds the listing from tested BASIC. So
+  what it writes runs, but it cannot invent a new kind of program; those it should turn down.
+- The listing shows what it understood. If that is wrong, press BREAK and say it in other words.
+- The disk has 38 granules free (87K); each program takes one. A disk of your own in drive 1, 2 or 3 works
+  too, and with one drive you can change disks when it asks for the name.
+- It never overwrites a file. A full or write-protected disk, or one that is not Disk BASIC's, is left as it
+  was, and everything written is read back.
+- A request takes about 25 seconds, or half that at double speed (CLEAR).
+
+How good it is: it gets every wording in `writer/programs.txt` right. Of 86 requests worded by hand and never used
+in training (`writer/final.txt`), 78 gave exactly the right plan and 79 the right kind of program.
+The programs were run in an emulated CoCo 2 with the real ROMs, with the usual, smallest and largest numbers.
+
+To add a program, put it in `writer/programs.txt` with ways to ask for it, and key words in `writer/words.txt`; then
+`make train-writer` (about 4 minutes) and `make test-writer`.
+
+| File | |
+|---|---|
+| `writer/programs.txt`, `words.txt`, `help.txt` | the programs, how people ask for them, the HELP text |
+| `writer/learn.py`, `brain.pt`, `vocab.json` | training and marking, the brain, its word pieces |
+| `writer/writer.asm`, `src/disk.asm` | carrying out the plan, listing, saving; reading and writing sectors |
+| `writer/export.py`, `build.sh` | brain and programs to files, files to the disk |
+| `test/test_programs.py`, `test/test_writer.py` | runs every program; asks for, saves and loads every one |
+
 ## The CoCo Nano version
 
 `cocogptn.dsk`, `RUN"COCOGPTN"`: a bigger brain that lives in the Nano's extended

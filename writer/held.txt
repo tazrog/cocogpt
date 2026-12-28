@@ -1,0 +1,102 @@
+# requests written by hand before training, and never trained on
+I want a game where I guess a number from 1 to 50 = KGUESS 1 2
+write a guess the number game that goes to 500 = KGUESS D 1
+make the computer figure out what number I picked = KMINDREAD D
+roll 3 six sided dice = KDICE 1 2
+I need something to roll 4 dice for a board game = KDICE 1 D
+flip a coin 50 times and count the heads = KCOIN 1
+make a math quiz for my son = KADDQUIZ D D
+give my daughter 15 addition problems = KADDQUIZ 1 D
+help my kid learn to subtract = KSUBQUIZ D D
+multiplication flash cards = KMULQUIZ D D
+print out the 9 times table = KTIMESTAB 1 D
+can you show me the 13 times table = KTIMESTAB 1 D
+count from 5 to 50 by 5 = KCOUNT 1 2 3
+count up to 1000 = KCOUNT D 1 D
+print even numbers from 2 to 20 by 2 = KCOUNT 1 2 3
+count down from 20 and blast off = KCOUNTDWN 1
+print my name on the screen 20 times = KSAYIT 1
+put hello on the screen 7 times = KSAYIT 1
+say good night 5 times = KSAYIT 1
+print hello over and over forever = KFOREVER
+ask the user for a name then say hi = KGREET
+make a timer that goes for 30 seconds = KTIMER 1
+beep after 90 seconds = KTIMER 1
+a stopwatch for running races = KSTOPWTCH
+show a digital clock on the screen = KCLOCK
+turn fahrenheit into celsius = KFTOC
+celsius to fahrenheit please = KCTOF
+how many kilometers in a mile converter = KMETRIC
+get the average of 8 test scores = KAVERAGE 1
+add up all the numbers from 1 to 500 = KSUMTO 2
+all the prime numbers under 200 = KPRIMES 1
+print the first 15 fibonacci numbers = KFIBONAC 1
+what is 12 factorial = KFACTORL 1
+squares and square roots table up to 25 = KSQUARES 1
+make me a little calculator = KCALC
+figure out how much to tip the waiter = KTIP D
+20 percent tip calculator for restaurants = KTIP 1
+monthly payment on a car loan = KLOAN
+how will my savings grow in 20 years = KSAVINGS 1
+sort 12 numbers from low to high = KSORTNUM 1
+put a list of 10 names in alphabetical order = KSORTNAME 1
+give me 25 random numbers from 1 to 6 = KRANDOM 1 3
+pick 5 lottery numbers from 1 to 69 = KLOTTO 1 3
+make up a 12 letter password = KPASSWORD 1
+draw a big blue circle = KCIRCLE =3 D
+draw a red circle = KCIRCLE =4 D
+I want to see a yellow circle with radius 30 = KCIRCLE =2 1
+draw an orange square = KBOX =8 D
+make a green box = KBOX =1 D
+draw a purple triangle = KTRIANGLE =7
+draw a white star = KSTAR =5
+draw 200 random lines = KLINES 1
+draw 12 rings = KRINGS 1
+graph a sine wave = KSINE D
+draw a spiral with 10 turns = KSPIRAL 1
+draw a little house with a roof = KHOUSE
+make a smiling face = KFACE
+turn the whole screen blue = KSETCOLOR =3
+make the screen black = KSETCOLOR =0
+show me all 8 colors = KCOLORS
+put 300 colored dots on the screen = KBLOCKS 1
+make a red ball bounce around = KBOUNCE =4
+let me draw using the arrow keys = KSKETCH D
+draw pictures with my joystick = KJOYDRAW D
+beep 6 times = KBEEP 1
+play the musical scale = KSCALE
+make a police siren noise = KSIREN D
+play twinkle twinkle = KTWINKLE
+play some music = KTWINKLE
+sing happy birthday to my mom = KBIRTHDAY
+make the keyboard a piano = KPIANO
+let the computer make up a song = KRANDMUS D
+rock paper scissors against the computer = KRPS
+write a hangman word game = KHANGMAN
+tic tac toe for 2 players = KTICTAC
+see how fast I can press a key = KREACT
+a slot machine that starts with 50 coins = KSLOTS 1
+write me a fun arcade game = KDODGE
+a car driving game = KDODGE
+a game to test my memory = KMEMORY
+write a text adventure game = KCAVE
+tell me my fortune = KFORTUNE
+magic eight ball = KFORTUNE
+spell my name backwards = KREVERSE
+how many vowels are in a sentence = KCOUNTLET
+write a secret message in code = KSECRET D
+send a message in morse code = KMORSE
+scroll my message across the screen = KBANNER
+what is a number in binary = KHEXCONV
+show the ascii codes = KCHARSET
+help me balance my checkbook = KCHECKBK
+keep a list of phone numbers on disk = KNOTES
+bar chart of 6 numbers = KGRAPH 1
+find the area of a circle = KVOLUME
+write a word processor = RNO
+write a chess game = RNO
+who was george washington = RNO
+make a spreadsheet = RNO
+hello there coco = RHELLO
+what kinds of programs can you make = RHELP
+thank you very much = RTHANKS

@@ -9,6 +9,9 @@
 *   $0600  variables, stack     $8000  the layers' weights (RAM under the ROMs)
 *   $0A00  key/value cache      BASIC is gone while this runs: BREAK restarts it
 *
+* -DTOPICS makes the four-disk version: topics/menu.asm asks for a topic and
+* loads that brain from its disk to $4E00-$E47F; BREAK goes back to the menu.
+*
 * Everything is stored "offset": a signed byte n is kept as n+128, so the
 * unsigned MUL can be used. (w-128)(x-128) = wx - 128w - 128x + 16384; the
 * terms in w are folded into each row's bias by train/export.py, and the one
@@ -38,6 +41,12 @@ SLED90  macro               ; 30 LDD #0s, 90 bytes
         fcb  $CC,0,0,$CC,0,0,$CC,0,0,$CC,0,0,$CC,0,0,$CC,0,0,$CC,0,0,$CC,0,0,$CC,0,0,$CC,0,0
         endm
 
+        ifdef TOPICS
+DISKFUL equ  1              ; the brain comes from disk
+        endc
+        ifdef WRITER
+DISKFUL equ  1
+        endc
         org  $0600
         setdp $06
 xcorr   rmb  2
@@ -77,6 +86,38 @@ greedy  rmb  1              ; 1: always take the likeliest word (for tests)
 first   rmb  1
 keyold  rmb  8
 tmp     rmb  2
+        ifdef TOPICS
+pieces  rmb  2              ; the topic's word pieces
+topic   rmb  2              ; its entry in the menu's table
+drive   rmb  1
+trk     rmb  1
+sec     rmb  1              ; sectors left in this granule
+gran    rmb  1
+left    rmb  1              ; sectors left to load
+dest    rmb  2
+onedrv  rmb  1              ; disks are being changed in drive 0
+coco3   rmb  1
+        endc
+        ifdef WRITER
+drive   rmb  1
+trk     rmb  1
+sec     rmb  1
+gran    rmb  1
+left    rmb  1              ; sectors left to load
+skip    rmb  1              ; sectors to pass over first
+dest    rmb  2
+coco3   rmb  1
+planp   rmb  2              ; the plan so far
+want    rmb  1              ; its pieces still to come
+nnum    rmb  1              ; numbers in the request
+brkto   rmb  2              ; where BREAK goes
+raw     rmb  1              ; 1: GETLINE keeps every character
+val     rmb  2
+rows2   rmb  1              ; rows of listing on the screen
+        endc
+        ifgt *-$0660
+        error "too many variables"
+        endc
         org  $0660
 x       rmb  32             ; the residual stream
 buf     rmb  128            ; matvec results
@@ -97,6 +138,12 @@ start   orcc #$50
         lds  #stack
         lda  #$06
         tfr  a,dp
+        ifdef TOPICS
+        jsr  boot
+        endc
+        ifdef WRITER
+        jsr  wboot
+        endc
         ldd  #$3031         ; CoCo 3: the weights are in these MMU pages
         std  $FFA4          ; (on a CoCo 1/2 this does nothing)
         ldd  #$3233
@@ -110,16 +157,39 @@ start   orcc #$50
         ifdef TESTING
         inc  <greedy
         endc
+        ifdef TOPICS
+        jmp  menu
+        else
+        ifdef WRITER
+        jsr  wload          ; the brain, from disk
+        inc  <greedy        ; a plan, not small talk: always the likeliest
+        else
         jsr  cls
         ldx  #banner
         jsr  puts
+        endc
+        endc
 
 * ---- the conversation -------------------------------------------------------
+        ifdef WRITER
+chat    lds  #stack         ; (BREAK comes here from anywhere)
+        jsr  newline
+        else
 chat    jsr  newline
+        endc
         ldx  #prompt
         jsr  puts
+        ifdef WRITER
+        clr  <raw
+        ldx  #quit
+        stx  <brkto
+        endc
         jsr  getline
         jsr  newline
+        ifdef WRITER
+        ldx  #plan
+        stx  <planp
+        endc
         tst  line+1         ; line holds a space, then the question
         beq  chat
         jsr  encode
@@ -146,8 +216,13 @@ reply   jsr  predict        ; then keep saying the next word
         jsr  sample
         jsr  unblock
         lda  <tok
+        ifdef WRITER
+        jsr  collect        ; Z set: the plan is complete
+        lbeq act
+        else
         beq  done
         jsr  putpiece
+        endc
         lda  <pos
         cmpa #NCTX
         bhs  done
@@ -760,15 +835,26 @@ encode  ldy  #qtok
         sta  ,y+
         sta  <nq
         ldx  #line
+        ifdef WRITER
+        clr  <nnum
+        endc
 en1     lda  ,x
         beq  en9
         lda  <nq
         cmpa #MAXQ
         bhs  en9
+        ifdef WRITER
+        jsr  number         ; a number? Then its marker, and X past it
+        bne  en1
+        endc
         clr  <bestn
         lda  #3
         sta  <id
+        ifdef TOPICS
+        ldu  <pieces
+        else
         ldu  #pieces
+        endc
 en2     ldb  ,u+            ; length of this piece
         beq  en7
         cmpb <bestn
@@ -801,7 +887,12 @@ en9     lda  #2             ; <A>
         inc  <nq
         rts
 
-putpiece ldu #pieces
+putpiece equ *
+        ifdef TOPICS
+        ldu  <pieces
+        else
+        ldu  #pieces
+        endc
         lda  <tok
         suba #3
         bcs  pp9
@@ -1038,6 +1129,10 @@ getline ldx  #keyold        ; a key still held from before is not a new one
 gl0     sta  ,x+
         decb
         bne  gl0
+        ifdef TOPICS
+        tst  <pieces        ; the menu wants only that much
+        lbeq gl13a
+        endc
         lda  #$20
         sta  line
         ldu  #line+1
@@ -1045,7 +1140,17 @@ gl1     jsr  getkey
         tsta
         beq  gl1
         cmpa #3
+        ifdef TOPICS
+        lbeq menu
+        else
+        ifdef WRITER
+        bne  gl2a
+        jmp  [brkto]
+gl2a    equ  *
+        else
         lbeq quit
+        endc
+        endc
         cmpa #12
         bne  gl2
         jsr  speed
@@ -1084,6 +1189,10 @@ gl8     clr  ,u
         ldx  <curs
         lda  #$60
         sta  ,x
+        ifdef WRITER
+        tst  <raw
+        lbne gl13a
+        endc
         ldx  #line+1        ; tidy up
         ldu  #line+1
 gl9     lda  ,x+
@@ -1114,7 +1223,7 @@ gl12    cmpu #line+1
         bne  gl13
         leau -1,u
 gl13    clr  ,u
-        rts
+gl13a   rts
 
 quit    sta  $FFD8          ; back to BASIC, by a cold start
         ldd  #$3C3D
@@ -1127,6 +1236,7 @@ quit    sta  $FFD8          ; back to BASIC, by a cold start
         clr  $0071
         jmp  [$FFFE]
 
+        ifndef DISKFUL
 banner  fcc  "COCOGPT  A TINY AI IN 64K"
         fcb  13
         fcc  "ASK ME ANYTHING, OR SAY HELLO."
@@ -1137,14 +1247,23 @@ banner  fcc  "COCOGPT  A TINY AI IN 64K"
         fcb  13
         fcc  "THE SCREEN ON A COCO 1 OR 2."
         fcb  13,0
+        endc
 prompt  fcc  "> "
         fcb  0
 
 exptab  includebin "../build/exp.bin"
+        ifdef TOPICS
+        include "../topics/menu.asm"
+        endc
+        ifdef WRITER
+        include "../writer/writer.asm"
+        endc
+        ifndef DISKFUL
 pieces  includebin "../build/pieces.bin"
 embed   includebin "../build/embed.bin"
 posemb  includebin "../build/pos.bin"
         ifgt *-$8000
         error "program runs into the weights"
+        endc
         endc
         end  start

@@ -1,0 +1,87 @@
+# the last test: written before the last training, and not looked at until it was done
+i need a program where you guess what number the coco has from 1 to 25 = KGUESS 1 2
+let the coco try to guess the number in my head = KMINDREAD D
+write a program that rolls 5 dice = KDICE 1 D
+toss a quarter 25 times = KCOIN 1
+quiz my kid on addition with 12 questions = KADDQUIZ 1 D
+subtraction practice with 8 problems = KSUBQUIZ 1 D
+times tables test for third grade = KMULQUIZ D D
+show me the 6 times table = KTIMESTAB 1 D
+count from 100 to 200 by 10 = KCOUNT 1 2 3
+count to one hundred = KCOUNT D 1 D
+rocket countdown from 15 = KCOUNTDWN 1
+print my dogs name 30 times = KSAYIT 1
+print i love you forever = KFOREVER
+make the computer ask what my name is = KGREET
+set a timer for 45 seconds = KTIMER 1
+i want a stop watch = KSTOPWTCH
+make my tv into a clock = KCLOCK
+change degrees f to degrees c = KFTOC
+convert 100 c to f = KCTOF
+change miles into kilometers for me = KMETRIC
+what is the average of my 4 grades = KAVERAGE 1
+add the numbers from 1 to 50 together = KSUMTO 2
+which numbers are prime up to 300 = KPRIMES 1
+show 12 fibonacci numbers = KFIBONAC 1
+compute the factorial of 9 = KFACTORL 1
+table of square roots from 1 to 16 = KSQUARES 2
+i need a calculator for my homework = KCALC
+how much is an 18 percent tip = KTIP 1
+what will my mortgage payment be = KLOAN
+show interest on my savings for 15 years = KSAVINGS 1
+put 7 numbers in order from smallest to largest = KSORTNUM 1
+alphabetize 20 names for my class = KSORTNAME 1
+make 40 random numbers = KRANDOM 1 D
+pick my lottery numbers = KLOTTO D D
+i need a new password with 10 letters = KPASSWORD 1
+can you draw a green circle for me = KCIRCLE =1 D
+draw a circle of radius 80 = KCIRCLE D 1
+i want a big red box = KBOX =4 D
+draw a yellow triangle on the screen = KTRIANGLE =2
+make a big blue star = KSTAR =3
+fill the screen with 100 random lines = KLINES 1
+draw a target with 6 rings = KRINGS 1
+show me what a sine wave looks like = KSINE D
+draw a big spiral = KSPIRAL D
+draw a picture of my house = KHOUSE
+draw a happy smiley face = KFACE
+make the background red = KSETCOLOR =4
+show every color the coco has = KCOLORS
+twinkling stars in the night sky = KBLOCKS D
+make a yellow ball bounce = KBOUNCE =2
+i want to draw pictures with the arrow keys = KSKETCH D
+paint with the joystick = KJOYDRAW D
+make 10 beeps = KBEEP 1
+play do re mi fa so = KSCALE
+sound like a fire engine = KSIREN D
+play me a nice song = KTWINKLE
+birthday card for my wife = KBIRTHDAY
+i want to play piano on the keyboard = KPIANO
+make some random music with 80 notes = KRANDMUS 1
+play rock paper scissors against me = KRPS
+a hangman game for my kids = KHANGMAN
+tic tac toe with my brother = KTICTAC
+test how fast my reflexes are = KREACT
+las vegas slot machine = KSLOTS D
+write a game where i dodge asteroids = KDODGE
+a game where i have to remember numbers = KMEMORY
+explore a dark cave and find gold = KCAVE
+answer my questions like a magic 8 ball = KFORTUNE
+print my name backwards = KREVERSE
+count how many words are in a sentence = KCOUNTLET
+make a spy code to hide my messages = KSECRET D
+beep out sos in morse code = KMORSE
+make words scroll across the screen = KBANNER
+change a number into hex = KHEXCONV
+print every letter of the alphabet = KCHARSET
+keep track of my bank account = KCHECKBK
+save my shopping list to disk = KNOTES
+make a bar graph of 8 numbers = KGRAPH 1
+figure the area of a rectangle = KVOLUME
+write pac man for me = RNO
+make a word processor for my office = RNO
+what is the capital of france = RNO
+write a tetris game = RNO
+hi there computer = RHELLO
+what can you write for me = RHELP
+thanks that is great = RTHANKS

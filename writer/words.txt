@@ -1,0 +1,78 @@
+# words.txt -- key words of each program, for requests in no set wording (learn.py)
+GUESS guess the number/guessing/guess a number/number guess
+MINDREAD figure out my number/number I picked/number I am thinking/guess what number I chose/computer guesses
+DICE dice/die/sided dice/roll dice/rolling dice
+COIN coin/flip a coin/count the heads/coins/heads or tails/coin flips/coin tosses
+ADDQUIZ addition/math facts/math homework/learn to add/addition problems/math quiz/adding numbers quiz/plus problems
+SUBQUIZ subtraction/subtract/minus/learn to subtract/take away/subtraction problems
+MULQUIZ multiplication/multiply/multiplication problems/multiplication flash cards/learn to multiply/learn times tables
+TIMESTAB times table/times tables/multiplication table/multiples
+COUNT count/counting/count up/even numbers by 2/odd numbers by 2/numbers in order from
+COUNTDWN countdown/count down/blast off/rocket/count backwards/lift off/new year countdown
+SAYIT hello world/say a message/words on the screen/print words/put my name on the screen/write my name
+FOREVER forever/over and over/never stops printing/endless/without stopping
+GREET ask my name/asks who I am/my name and age/say hello to me/greets people/user name
+TIMER timer/egg timer/alarm/beep after seconds/seconds go by/remind me in seconds/wait seconds
+STOPWTCH stopwatch/lap time/how long it takes/time a race/time myself
+CLOCK clock/what time it is/hours and minutes/time of day
+FTOC fahrenheit to celsius/temperature/fahrenheit/f to c
+CTOF celsius to fahrenheit/c to f/centigrade to fahrenheit
+METRIC miles to kilometers/metric/inches/centimeters/pounds to kilograms/kilometers/miles/kilograms/feet and inches
+AVERAGE average/mean/grades/test scores/grade average/highest and lowest
+SUMTO sum of numbers/add up numbers from/total of the numbers up to/add all the numbers
+PRIMES prime/primes/prime numbers
+FIBONAC fibonacci/fibonacci numbers/fibonacci sequence
+FACTORL factorial/factorials
+SQUARES squares/square root/square roots/squared numbers/roots
+CALC calculator/add subtract multiply divide/calculate/arithmetic/add two numbers together/divide numbers
+TIP tip/restaurant bill/waiter/split the bill/dinner bill
+LOAN loan/mortgage/car payment/monthly payments/borrow money
+SAVINGS savings/compound interest/bank interest/money in the bank grow/save money for years
+SORTNUM sort numbers/numbers in order/smallest to largest/low to high/bubble sort
+SORTNAME alphabetical order/sort names/alphabetize/sort words/names from a to z
+RANDOM random numbers/random number/pick random numbers
+LOTTO lottery/lotto/powerball/lucky numbers/lottery ticket
+PASSWORD password/passwords/random letters password
+CIRCLE circle/ball picture/round shape/red circle/blue circle/filled circle
+BOX square shape/box/rectangle/blue box/red square/green square/blue rectangle
+TRIANGLE triangle/pyramid/three sided shape
+STAR star/star shape/pointed star
+LINES lines/random lines/line art/crossing lines
+RINGS rings/bullseye/target/circles inside circles/many circles/archery target
+SINE sine/sine wave/wave/waves/trig graph
+SPIRAL spiral/swirl/spirals/snail shell shape
+HOUSE house/home/cabin/house with a roof/building with windows
+FACE face/smiley/smile/happy face/smiley face/eyes and a mouth
+SETCOLOR screen color/background color/whole screen red/screen blue/screen green/change the screen color
+COLORS all the colors/rainbow/color bars/every color/show colors
+BLOCKS dots/random blocks/confetti/colored dots/stars in the sky/twinkling/random pixels
+BOUNCE bouncing ball/bounce/ball that moves/moving ball/animation/bounces off the walls
+SKETCH arrow keys draw/etch a sketch/doodle/sketch/draw with keyboard/draw my own picture/drawing program
+JOYDRAW joystick/joysticks/draw with joystick/joystick drawing
+BEEP beep/beeps/make a sound/noise/tone/buzzer
+SCALE musical scale/do re mi/scale/c major/music notes in order
+SIREN siren/police/ambulance/fire truck/laser sound/alarm siren sound
+TWINKLE song/tune/twinkle twinkle/music/lullaby/nursery rhyme
+BIRTHDAY birthday/happy birthday/birthday song/birthday party/birthday card
+PIANO piano/keyboard piano/organ/play notes with keys/musical instrument
+RANDMUS random music/random notes/computer composes/make up a song/compose
+RPS rock paper scissors/paper rock scissors/scissors paper rock
+HANGMAN hangman/guess the word/secret word/guess letters/word game
+TICTAC tic tac toe/tic tac/x and o/two player game/three in a row
+REACT reaction/reflexes/reflex/how fast I am/how quick I am/fast I can press/press a key fast
+SLOTS slot machine/slots/casino/gambling/gamble/jackpot/one armed bandit
+DODGE arcade game/action game/space game/driving game/dodge/car game/racing game/space ship/shooting game/asteroids
+MEMORY memory game/memory/remember numbers/simon/test my memory
+CAVE adventure/text adventure/cave/treasure/dungeon/castle game/explore/quest
+FORTUNE fortune/magic 8 ball/magic eight ball/fortune teller/future/yes or no/crystal ball/advice
+REVERSE backwards/reverse/palindrome/reverse a word/letters backwards/name backwards
+COUNTLET vowels/count letters/count words/how many letters/how many words/how many vowels/length of a word
+SECRET secret code/secret message/cipher/encrypt/decode/spy code/secret codes/coded message
+MORSE morse/morse code/dots and dashes/telegraph/sos
+BANNER scroll/scrolling/banner/marquee/message moves across the screen/scrolling message/moving words
+HEXCONV hex/numbers in binary/binary/hexadecimal/base 2/base 16/ones and zeros/number in binary
+CHARSET ascii/character codes/character set/alphabet/all the letters/all the characters
+CHECKBK checkbook/budget/bank balance/spending/track my money/bills/bank account
+NOTES notes/phone numbers/address book/diary/save to disk/shopping list/recipes/to do list/disk file/phone book/list on disk
+GRAPH bar graph/bar chart/chart/graph my numbers/graph/bars
+VOLUME area/volume/area of a circle/area of a rectangle/geometry/volume of a box/circumference
