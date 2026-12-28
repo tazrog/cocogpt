@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+
+# build output, except the trained brains the disks are built from
+build/*
+!build/model.pt
+!build/nano_model.pt
+
+# personal: copies the disk to my own server
+deploy/
