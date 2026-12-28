@@ -113,3 +113,7 @@ a little different.
 | `train/corpus.py`, `tok.py`, `model.py`, `train.py` | what it learns, word pieces, network, training |
 | `train/export.py`, `sim.py` | weights to CoCo bytes; exact simulator |
 | `test/` | emulator tests |
+
+## License
+
+MIT; see [LICENSE](LICENSE).
